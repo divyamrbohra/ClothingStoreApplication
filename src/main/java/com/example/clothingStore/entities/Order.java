@@ -1,5 +1,6 @@
 package com.example.clothingStore.entities;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -23,7 +24,7 @@ public class Order {
     private Long id;
 
     @Column(name = "customer_name", nullable = false)
-    private Long customerName;
+    private String customerName;
 
     @Column(name = "customer_email", nullable = false)
     private String customerEmail;
@@ -37,7 +38,8 @@ public class Order {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
-    @OneToMany(mappedBy = "order")
+    @JsonManagedReference
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
     private List<OrderItem> orderItems;
 
     @PrePersist
